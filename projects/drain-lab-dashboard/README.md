@@ -2,7 +2,7 @@
 
 A read-only dashboard that shows at a glance whether my home lab server and its services are healthy. It runs on the server and installs on my iPhone as a home screen web app.
 
-**Status:** 🟡 Setting up — see the [build log](build-log.md).
+**Status:** Setting up — see the [build log](build-log.md).
 
 ## Why I'm building it
 

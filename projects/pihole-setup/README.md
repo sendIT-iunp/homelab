@@ -2,7 +2,7 @@
 
 Network-wide ad and tracker blocking with **Pi-hole**, running in a Docker container on the home lab server.
 
-**Status:** 🟡 Pi-hole is running in Docker; finishing setup and testing that it actually blocks is still to do.
+**Status:** In progress. Pi-hole is running in Docker; finishing setup and testing that it actually blocks is still to do.
 
 ## Goals
 

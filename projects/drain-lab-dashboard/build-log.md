@@ -11,7 +11,7 @@ What I actually did, in order, including what went wrong and how I fixed it.
 - Wrote a project brief and a build prompt for Claude Code so the plan is written down before any code.
 - Changed the plan so the docker-socket-proxy sits on a private Docker network with no published ports. Inside a container, `127.0.0.1` means the container itself, so binding the proxy there wouldn't have worked.
 
-**Step 1 — Installed tmux and git** ✅
+**Step 1 — Installed tmux and git** (done)
 ```bash
 sudo dnf install -y tmux git
 ```
@@ -19,7 +19,7 @@ sudo dnf install -y tmux git
 - **tmux** keeps terminal sessions running on the server after I disconnect, which matters a lot from an iPhone because iOS drops SSH when Termius goes to the background.
 - **git** tracks changes to the project so I can roll back.
 
-**Step 2 — Installed Claude Code** ✅
+**Step 2 — Installed Claude Code** (done)
 ```bash
 curl -fsSL https://claude.ai/install.sh | bash
 source ~/.bashrc
@@ -46,7 +46,7 @@ Decided to build the dashboard with an amux agent team instead of one agent. I w
 | Option | Why not / why |
 |---|---|
 | Keep one agent, add amux later | Simplest, but doesn't teach multi-agent workflows |
-| **Agent team builds the dashboard** ✅ | Learn coordination on a real project with a finish line, and still ship the dashboard |
+| **Agent team builds the dashboard** (chosen) | Learn coordination on a real project with a finish line, and still ship the dashboard |
 | Drop the dashboard, just learn amux | No clear finish line, and loses the most resume-friendly project |
 
 Guardrails: start with two agents, keep permission prompts on, fence agents into the project folder, watch usage limits. amux install notes are in the [lab changelog](../../notes/lab-changelog.md).

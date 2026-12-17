@@ -13,7 +13,7 @@ So 8824 was blocked from my home network (good), but also from Tailscale. An int
 
 **Options considered:**
 - Put `tailscale0` in the built-in `trusted` zone: one command, but it opens *every* port to the tailnet, including anything installed later.
-- **Give `tailscale0` its own zone that allows only what I use** ✅ (least privilege)
+- **Give `tailscale0` its own zone that allows only what I use** (chosen: least privilege)
 
 **Fix:**
 ```bash
@@ -28,7 +28,7 @@ sudo firewall-cmd --reload
 ```
 **Result:** zone `tailscale (active)` on `tailscale0` with `dns http https ssh` and `8824/tcp`. The home network zone is unchanged, so amux stays unreachable from the LAN.
 
-**Phone test:** ✅ The amux iPhone app connected to the server over Tailscale and signed in with the auth token.
+**Phone test:** Passed. The amux iPhone app connected to the server over Tailscale and signed in with the auth token.
 
 **Concepts:** firewalld groups network interfaces into *zones*, and each zone has its own allow list. `--permanent` saves a rule to disk; `--reload` applies saved rules.
 
