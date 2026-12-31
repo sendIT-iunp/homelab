@@ -19,7 +19,7 @@ Nothing on the server is exposed to the public internet. Remote access goes only
 | Project | Status | Summary |
 |---|---|---|
 | [Drain Lab Dashboard](projects/drain-lab-dashboard/) | In progress | A read-only status dashboard for the server, installed on my iPhone as a home screen web app |
-| [Pi-hole Setup and Testing](projects/pihole-setup/) | In progress | Network-wide ad and tracker blocking with Pi-hole in Docker |
+| [Pi-hole Setup and Testing](projects/pihole-setup/) | In progress | Ad and tracker blocking for my own devices with Pi-hole in Docker |
 | [Second Node](projects/second-node/) | In progress | Turning an old laptop into a second server for Pi-hole and the dashboard |
 
 ## Notes

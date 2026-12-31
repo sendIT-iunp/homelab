@@ -46,4 +46,30 @@ sudo reboot
 - **Verified:** after the reboot, SSH keeps working with the lid closed.
 - **Lesson:** a bad setting may not show any error on screen. Check spelling and capitals, then the logs.
 
-**Next:** install Tailscale and Docker.
+---
+
+## 2026-12-31: Tailscale, Docker and Pi-hole
+
+**Tailscale and Docker**
+- Installed both from their official RHEL 10 package repositories, and set them to start at boot.
+- Tailscale gives this machine an address that never changes, so I can reach it from any of my devices.
+
+**Pi-hole**
+- Gave the Tailscale connection its own firewall zone that allows only what I use:
+```bash
+sudo firewall-cmd --permanent --new-zone=tailscale
+sudo firewall-cmd --permanent --zone=tailscale --add-interface=tailscale0
+sudo firewall-cmd --permanent --zone=tailscale --add-service={ssh,dns,http}
+sudo firewall-cmd --reload
+```
+- Started Pi-hole with Docker Compose ([file and design decisions](../pihole-setup/)).
+
+**Testing from my Windows laptop, over Tailscale**
+```powershell
+nslookup rockylinux.org <node address>     # returned a normal address
+nslookup doubleclick.net <node address>    # returned 0.0.0.0, so it is blocked
+```
+- **Mistake:** my first test still had a placeholder where the server address goes. `nslookup` printed a warning, then quietly asked my router instead, so the answer looked fine but never touched Pi-hole.
+- **Lesson:** check *which server* answered, not just that there was an answer.
+
+**Next:** point my devices at Pi-hole through Tailscale's DNS settings.

@@ -2,7 +2,7 @@
 
 Turning an old HP EliteBook 840 G3 into a second always-on server (`drainlab-node`), so my mini PC can focus on running the modded Minecraft server.
 
-**Status:** In progress. Rocky Linux is installed, the node is on the wired network, and it stays up with the lid closed. See the [build log](build-log.md).
+**Status:** In progress. The node runs Rocky Linux with the lid closed, is reachable over Tailscale, and runs Pi-hole in Docker. See the [build log](build-log.md).
 
 ## Goals
 
@@ -36,8 +36,8 @@ Turning an old HP EliteBook 840 G3 into a second always-on server (`drainlab-nod
 |---|---|
 | Install Rocky Linux and get on the network | Done |
 | Run with the lid closed | Done |
-| Tailscale and Docker | Next |
-| Move Pi-hole, testing it before turning off the old one | Planned |
+| Tailscale and Docker | Done |
+| Move Pi-hole, testing it before turning off the old one | In progress |
 | Move the dashboard and have it watch both machines | Planned |
 | Automate the setup with Ansible | Planned |
 | Add a third machine | Planned |

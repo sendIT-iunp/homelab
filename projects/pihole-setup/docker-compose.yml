@@ -1,0 +1,19 @@
+services:
+  pihole:
+    container_name: pihole
+    image: pihole/pihole:2026.12.0
+    # Use the host's network directly, so firewalld rules apply to Pi-hole
+    network_mode: host
+    environment:
+      TZ: 'America/Chicago'
+      FTLCONF_dns_upstreams: '1.1.1.1;1.0.0.1'
+      # Answer devices that connect over Tailscale; access is limited by firewalld
+      FTLCONF_dns_listeningMode: 'ALL'
+      FTLCONF_webserver_port: '80'
+      # The host already keeps its own time, so Pi-hole's time server is off
+      FTLCONF_ntp_ipv4_active: 'false'
+      FTLCONF_ntp_ipv6_active: 'false'
+      FTLCONF_ntp_sync_active: 'false'
+    volumes:
+      - './etc-pihole:/etc/pihole:Z'
+    restart: unless-stopped
