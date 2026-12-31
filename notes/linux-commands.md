@@ -42,6 +42,24 @@ Commands I've actually used in my lab, with what they do. Grows as I go.
 | `sudo firewall-cmd --reload` | Apply the saved (`--permanent`) rules |
 | `cat <file>` | Print a file's contents |
 
+## Network (NetworkManager)
+
+| Command | What it does |
+|---|---|
+| `ip -br a` | Short list of network ports, whether each is up, and its address |
+| `nmcli device status` | Whether each port is connected, disconnected or unavailable |
+| `sudo nmcli device connect <port>` | Turn a connection on and request an address |
+| `ping -c 3 <site>` | Send 3 test packets to check that the internet and DNS work |
+
+## System and logs
+
+| Command | What it does |
+|---|---|
+| `sudo hostnamectl set-hostname <name>` | Rename the machine |
+| `sudo journalctl -b -g "<text>"` | Search the log since the last boot (`q` to quit the viewer) |
+| `sudo systemctl mask <unit>` | Block something from ever starting (`unmask` to undo) |
+| `uptime` | How long the machine has been running, and how busy it is |
+
 ## tmux (sessions that survive disconnecting)
 
 | Command | What it does |

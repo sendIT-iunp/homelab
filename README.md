@@ -7,6 +7,7 @@ My home lab and the projects I build on it. I'm a Computer Science student at Sa
 | Piece | What it is |
 |---|---|
 | Server | Mini PC running **Rocky Linux** (RHEL-based) |
+| Second node | HP EliteBook 840 G3 laptop running **Rocky Linux**, being set up to take over the small services |
 | Containers | **Docker**, running services like Pi-hole |
 | Remote access | **Tailscale** (private mesh VPN) + SSH from Windows and iPhone (Termius) |
 | DNS / ad blocking | **Pi-hole** in a Docker container |
@@ -19,6 +20,7 @@ Nothing on the server is exposed to the public internet. Remote access goes only
 |---|---|---|
 | [Drain Lab Dashboard](projects/drain-lab-dashboard/) | In progress | A read-only status dashboard for the server, installed on my iPhone as a home screen web app |
 | [Pi-hole Setup and Testing](projects/pihole-setup/) | In progress | Network-wide ad and tracker blocking with Pi-hole in Docker |
+| [Second Node](projects/second-node/) | In progress | Turning an old laptop into a second server for Pi-hole and the dashboard |
 
 ## Notes
 
